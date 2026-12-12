@@ -17,6 +17,11 @@ set_target_properties(mp_audio_stream PROPERTIES
 target_compile_definitions(mp_audio_stream PUBLIC DART_SHARED_LIB)
 
 if (ANDROID)
-  # Support Android 15 16k page size.
-  target_link_options(mp_audio_stream PRIVATE "-Wl,-z,max-page-size=16384")
+  # Support Android 15 16k page size. NDK r28+ does this by default; with
+  # older NDKs both flags are needed, or GNU_RELRO ends only 4k-aligned and
+  # .data/.bss become read-only on 16k devices.
+  # https://developer.android.com/guide/practices/page-sizes#compile-r27-lower
+  target_link_options(mp_audio_stream PRIVATE
+    "-Wl,-z,max-page-size=16384"
+    "-Wl,-z,common-page-size=16384")
 endif()
