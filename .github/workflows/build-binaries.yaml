@@ -18,7 +18,7 @@ jobs:
   ci:
     permissions:
       contents: write
-    uses: reki2000/mp-build-tools/.github/workflows/build.yaml@76572b43db6ace5ac8037b3b6e2f7cb744b44a01
+    uses: reki2000/mp-build-tools/.github/workflows/build.yaml@da606f8f7593c0f4179ec0a374927f8adf5018fe
     with:
       artifact-name: mp_audio_stream-example
       app-directory: example
